@@ -47,6 +47,18 @@ dotnet build src/FastImageSift/FastImageSift.csproj
 dotnet run --project src/FastImageSift/FastImageSift.csproj
 ```
 
+## Tech Stack
+
+- **WinUI 3** (Windows App SDK 1.6) - Modern Windows UI
+- **NetVips** - High-performance JPEG decoding with shrink-on-load
+- **Magick.NET** - RAW format support (NEF, CR2, CR3, ARW, etc.)
+- **CommunityToolkit.Mvvm** - MVVM architecture
+
+## Authors
+
+- **Ahmad** ([@Astrobubu](https://github.com/Astrobubu)) - Creator & Developer
+- **Claude** (Anthropic) - AI pair programmer
+
 ## License
 
 MIT

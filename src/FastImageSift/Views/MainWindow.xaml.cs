@@ -69,6 +69,11 @@ public sealed partial class MainWindow : Window
             titleBar.ForegroundColor = Windows.UI.Color.FromArgb(255, 255, 255, 255);
         }
 
+        // Set app icon
+        var iconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico");
+        if (System.IO.File.Exists(iconPath))
+            this.AppWindow.SetIcon(iconPath);
+
         // Set initial window size
         this.AppWindow.Resize(new Windows.Graphics.SizeInt32(1400, 900));
 
