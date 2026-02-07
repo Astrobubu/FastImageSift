@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="FastImageSift.Views.FinalizeDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Finalize - Move Keepers"
+    PrimaryButtonText="Move Files"
+    SecondaryButtonText="Cancel"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnPrimaryButtonClick">
+
+    <StackPanel Spacing="16" MinWidth="400">
+        <!-- Summary -->
+        <StackPanel>
+            <TextBlock Text="Summary" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Total images:"/>
+                <TextBlock x:Name="TotalImagesText" Grid.Row="0" Grid.Column="1" FontWeight="SemiBold"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Paired (RAW+JPEG):"/>
+                <TextBlock x:Name="PairedCountText" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Unpaired:"/>
+                <TextBlock x:Name="UnpairedCountText" Grid.Row="2" Grid.Column="1" FontWeight="SemiBold"/>
+            </Grid>
+        </StackPanel>
+
+        <!-- Destination Folder -->
+        <StackPanel>
+            <TextBlock Text="Destination subfolder:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <TextBox
+                x:Name="DestinationFolderBox"
+                PlaceholderText="Keepers"
+                TextChanged="DestinationFolderBox_TextChanged"/>
+        </StackPanel>
+
+        <!-- Paired Files Action -->
+        <StackPanel>
+            <TextBlock Text="For paired files (RAW+JPEG):" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <ComboBox
+                x:Name="PairedActionCombo"
+                HorizontalAlignment="Stretch"
+                SelectionChanged="PairedActionCombo_SelectionChanged">
+                <ComboBoxItem Content="Keep both RAW and JPEG"/>
+                <ComboBoxItem Content="Keep RAW only"/>
+                <ComboBoxItem Content="Keep JPEG only"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Unpaired Files -->
+        <CheckBox
+            x:Name="KeepUnpairedCheckBox"
+            Content="Keep unpaired files"
+            Checked="KeepUnpairedCheckBox_Changed"
+            Unchecked="KeepUnpairedCheckBox_Changed"/>
+
+        <!-- Progress -->
+        <TextBlock
+            x:Name="ProgressText"
+            Visibility="Collapsed"
+            Foreground="{StaticResource AccentBrush}"/>
+
+        <ProgressBar
+            x:Name="ProgressBar"
+            IsIndeterminate="True"
+            Visibility="Collapsed"/>
+    </StackPanel>
+</ContentDialog>

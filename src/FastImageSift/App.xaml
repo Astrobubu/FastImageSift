@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="FastImageSift.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FastImageSift"
+    xmlns:helpers="using:FastImageSift.Helpers"
+    RequestedTheme="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters -->
+            <helpers:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <helpers:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+
+            <!-- Dark theme colors -->
+            <SolidColorBrush x:Key="AppBackgroundBrush" Color="#1E1E1E"/>
+            <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="#2D2D2D"/>
+            <SolidColorBrush x:Key="StatusBarTextBrush" Color="#CCCCCC"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="#0078D4"/>
+            <SolidColorBrush x:Key="RawBadgeBrush" Color="#FF6B35"/>
+
+            <!-- Status bar style -->
+            <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource StatusBarTextBrush}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="8,0"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
